@@ -2,7 +2,8 @@ body {
   max-width: 960px;
   margin: 24px auto;
   padding: 0 16px;
-  color: #202b33;
+  color: #000000;
+  background-color: #ffffff;
   line-height: 1.7;
 }
 
@@ -13,20 +14,20 @@ h1 {
 table {
   width: 100%;
   margin: 20px 0;
-  border: 1px solid #8797a3;
+  border: 1px solid #000000;
   border-collapse: collapse;
 }
 
 th,
 td {
   padding: 10px 14px;
-  border: 1px solid #8797a3;
+  border: 1px solid #000000;
   text-align: left;
   overflow-wrap: anywhere;
 }
 
 th {
-  background-color: #edf2f5;
+  background-color: #ffffff;
 }
 
 form {
@@ -34,7 +35,7 @@ form {
   max-width: 600px;
   margin: 20px 0;
   padding: 20px;
-  border: 1px solid #8797a3;
+  border: 1px solid #000000;
   border-radius: 4px;
 }
 
@@ -53,7 +54,7 @@ textarea {
   width: 100%;
   margin-top: 6px;
   padding: 9px 10px;
-  border: 1px solid #687e8f;
+  border: 1px solid #000000;
   border-radius: 3px;
   background-color: #ffffff;
   color: inherit;
@@ -62,24 +63,20 @@ textarea {
 
 button {
   padding: 8px 20px;
-  border: 1px solid #456477;
+  border: 1px solid #000000;
   border-radius: 3px;
-  background-color: #edf2f5;
-  color: #202b33;
+  background-color: #ffffff;
+  color: #000000;
   font: inherit;
   cursor: pointer;
 }
 
-button:hover {
-  background-color: #dce6ed;
-}
-
 a {
-  color: #174f82;
+  color: #000000;
   text-underline-offset: 3px;
 }
 
 :focus-visible {
-  outline: 2px solid #174f82;
+  outline: 2px solid #000000;
   outline-offset: 3px;
 }

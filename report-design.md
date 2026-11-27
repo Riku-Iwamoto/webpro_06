@@ -51,17 +51,56 @@
 
 3つのアプリに同じ操作の流れを使う。一覧のURLは曲が `/songs`、アトラクションが `/attractions`、日本代表選手が `/players`。
 
+以下はレポートで実装するページ遷移の設計。曲リストの現在の実装状況は `wpro06.md` に記載する。
+
+### Mrs. GREEN APPLEの曲リスト
+
 ```mermaid
-flowchart LR
-  list[一覧] -->|項目を選ぶ| detail[詳細]
+flowchart TD
+  list["一覧 GET /songs"] -->|曲を選択| detail["詳細 GET /songs/:id"]
   detail -->|一覧に戻る| list
-  list -->|新規追加| add[追加フォーム]
-  add -->|登録| detail
+  list -->|新規追加| add["追加フォーム GET /songs/new"]
+  add -->|登録 POST /songs| detail
   add -->|キャンセル| list
-  detail -->|編集| edit[編集フォーム]
-  edit -->|保存またはキャンセル| detail
-  detail -->|削除| confirm[削除確認]
-  confirm -->|確定| list
+  detail -->|編集| edit["編集フォーム GET /songs/:id/edit"]
+  edit -->|保存 POST /songs/:id/edit| detail
+  edit -->|キャンセル| detail
+  detail -->|削除| confirm["削除確認 GET /songs/:id/delete"]
+  confirm -->|確定 POST /songs/:id/delete| list
+  confirm -->|キャンセル| detail
+```
+
+### ディズニーのアトラクション一覧
+
+```mermaid
+flowchart TD
+  list["一覧 GET /attractions"] -->|アトラクションを選択| detail["詳細 GET /attractions/:id"]
+  detail -->|一覧に戻る| list
+  list -->|新規追加| add["追加フォーム GET /attractions/new"]
+  add -->|登録 POST /attractions| detail
+  add -->|キャンセル| list
+  detail -->|編集| edit["編集フォーム GET /attractions/:id/edit"]
+  edit -->|保存 POST /attractions/:id/edit| detail
+  edit -->|キャンセル| detail
+  detail -->|削除| confirm["削除確認 GET /attractions/:id/delete"]
+  confirm -->|確定 POST /attractions/:id/delete| list
+  confirm -->|キャンセル| detail
+```
+
+### サッカー日本代表の選手一覧
+
+```mermaid
+flowchart TD
+  list["一覧 GET /players"] -->|選手を選択| detail["詳細 GET /players/:id"]
+  detail -->|一覧に戻る| list
+  list -->|新規追加| add["追加フォーム GET /players/new"]
+  add -->|登録 POST /players| detail
+  add -->|キャンセル| list
+  detail -->|編集| edit["編集フォーム GET /players/:id/edit"]
+  edit -->|保存 POST /players/:id/edit| detail
+  edit -->|キャンセル| detail
+  detail -->|削除| confirm["削除確認 GET /players/:id/delete"]
+  confirm -->|確定 POST /players/:id/delete| list
   confirm -->|キャンセル| detail
 ```
 
@@ -86,3 +125,13 @@ flowchart LR
 - データはアプリごとにJavaScriptの配列で管理する。サーバーを再起動すると初期データに戻る。
 - IDは各アプリで1から順に採番する。削除後も同じIDを再利用しない。
 - フォームの入力に誤りがある場合は、入力値とエラーメッセージを表示する。存在しないIDへのアクセスには404を返す。
+
+## レポートの提出方針（第10回の資料に基づく）
+
+- 最終的な仕様書はTeXで作成する。
+- 利用者向けは3システムの代表1つについて作成する。
+- 管理者向けは全体で1つ、開発者向けはシステムごとに1つずつ作成する。
+- 3システムでREST APIのリソース名とページ遷移をできるだけ統一する。異なる場合は仕様書に理由を記載する。
+- JavaScriptファイルの先頭に `"use strict";` を記載する。
+- ソースコードをGitHubに登録し、レポートにリポジトリのURLを記載する。
+- 授業で説明していない技術は、概要と採用理由を仕様書に記載する。

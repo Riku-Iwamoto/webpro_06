@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>京葉線の駅を追加する</title>
+</head>
+<body>
+  <h1>京葉線の駅を追加する</h1>
+  <form action="/keiyo2" method="post">
+    <p><label>駅コード <input name="code" required></label></p>
+    <p><label>駅名 <input name="name" required></label></p>
+    <p><label>乗り換え線 <input name="change"></label></p>
+    <p><label>乗車人員（人） <input type="number" name="passengers" min="0" step="1" required></label></p>
+    <p><label>東京駅からの距離（km） <input type="number" name="distance" min="0" step="any" required></label></p>
+    <button type="submit">登録する</button>
+  </form>
+  <p><a href="/keiyo2">駅一覧に戻る</a></p>
+</body>
+</html>

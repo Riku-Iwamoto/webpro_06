@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %>の編集</title>
+</head>
+<body>
+  <h1><%= data.name %>の編集</h1>
+  <p>ID <%= data.id %></p>
+  <form action="/keiyo2/update/<%= id %>" method="post">
+    <p><label>駅コード <input name="code" value="<%= data.code %>" required></label></p>
+    <p><label>駅名 <input name="name" value="<%= data.name %>" required></label></p>
+    <p><label>乗り換え線 <input name="change" value="<%= data.change %>"></label></p>
+    <p><label>乗車人員（人） <input type="number" name="passengers" value="<%= data.passengers %>" min="0" step="1" required></label></p>
+    <p><label>東京駅からの距離（km） <input type="number" name="distance" value="<%= data.distance %>" min="0" step="any" required></label></p>
+    <button type="submit">更新する</button>
+  </form>
+  <p><a href="/keiyo2/<%= id %>">詳細に戻る</a></p>
+  <p><a href="/keiyo2">駅一覧に戻る</a></p>
+</body>
+</html>

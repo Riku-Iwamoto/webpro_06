@@ -1,8 +1,11 @@
+"use strict";
+
 const express = require("express");
-const ejs = require("ejs");
 const app = express();
 
 app.set('view engine', 'ejs');
+app.set('views', __dirname + '/views');
+app.use(express.urlencoded({ extended: true }));
 app.use("/public", express.static(__dirname + "/public"));
 
 let station = [
@@ -46,64 +49,87 @@ const station2 = [
   { id: 7, code: "JE18", name: "蘇我駅", change: "内房線，外房線", passengers: 31328, distance: 43.0 },
 ];
 
-app.get("/keiyo2", (req, res) => {
-  res.send(ejs.render(`<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <title>京葉線の駅一覧</title>
-</head>
-<body>
-  <h1>京葉線の駅一覧</h1>
-  <table>
-    <thead>
-      <tr><th>ID</th><th>駅コード</th><th>駅名</th></tr>
-    </thead>
-    <tbody>
-      <% for (const [number, row] of data.entries()) { %>
-        <tr>
-          <td><%= row.id %></td>
-          <td><%= row.code %></td>
-          <td><a href="/keiyo2/<%= number %>"><%= row.name %></a></td>
-        </tr>
-      <% } %>
-    </tbody>
-  </table>
-</body>
-</html>`, { data: station2 }));
-});
+let nextStationId = Math.max(...station2.map(row => row.id)) + 1;
 
-app.get("/keiyo2/:number", (req, res) => {
-  const number = req.params.number;
-  const detail = /^\d+$/.test(number) ? station2[Number(number)] : undefined;
-  if (!detail) {
+// パスの番号は配列の添字。登録時のIDとは区別して扱う。
+app.param("number", (req, res, next, value) => {
+  const number = Number(value);
+  if (!/^\d+$/.test(value) || !Number.isSafeInteger(number) || !station2[number]) {
     return res.status(404).send("指定された駅が見つかりません。");
   }
+  next();
+});
 
-  res.send(ejs.render(`<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <title><%= data.name %>の詳細</title>
-</head>
-<body>
-  <h1><%= data.name %>の詳細</h1>
-  <table>
-    <thead>
-      <tr><th>項目</th><th>データ</th></tr>
-    </thead>
-    <tbody>
-      <tr><th scope="row">ID</th><td><%= data.id %></td></tr>
-      <tr><th scope="row">駅コード</th><td><%= data.code %></td></tr>
-      <tr><th scope="row">駅名</th><td><%= data.name %></td></tr>
-      <tr><th scope="row">乗り換え線</th><td><%= data.change || "なし" %></td></tr>
-      <tr><th scope="row">乗車人員</th><td><%= data.passengers %> 人</td></tr>
-      <tr><th scope="row">東京駅からの距離</th><td><%= data.distance %> km</td></tr>
-    </tbody>
-  </table>
-  <a href="/keiyo2">駅一覧に戻る</a>
-</body>
-</html>`, { data: detail }));
+function validateStation(req, res, next) {
+  const { code, name, change = "", passengers, distance } = req.body;
+  if (typeof code !== "string" || !code.trim() ||
+      typeof name !== "string" || !name.trim() ||
+      typeof change !== "string" ||
+      typeof passengers !== "string" || !passengers.trim() ||
+      typeof distance !== "string" || !distance.trim()) {
+    return res.status(400).send("駅コード、駅名、乗車人員、距離を正しく入力してください。");
+  }
+
+  const passengerCount = Number(passengers);
+  const distanceFromTokyo = Number(distance);
+  if (!Number.isSafeInteger(passengerCount) || passengerCount < 0 ||
+      !Number.isFinite(distanceFromTokyo) || distanceFromTokyo < 0) {
+    return res.status(400).send("乗車人員は0以上の整数、距離は0以上の数値を入力してください。");
+  }
+
+  res.locals.stationInput = {
+    code: code.trim(),
+    name: name.trim(),
+    change: change.trim(),
+    passengers: passengerCount,
+    distance: distanceFromTokyo
+  };
+  next();
+}
+
+// 一覧
+app.get("/keiyo2", (req, res) => {
+  res.render("keiyo2", { data: station2 });
+});
+
+// Create。固定のURLを /keiyo2/:number より先に定義する。
+app.get("/keiyo2/create", (req, res) => {
+  res.redirect("/public/keiyo2_new.html");
+});
+
+app.post(["/keiyo2", "/keiyo2_add"], validateStation, (req, res) => {
+  station2.push({ id: nextStationId, ...res.locals.stationInput });
+  nextStationId += 1;
+  res.redirect(303, "/keiyo2");
+});
+
+// Read
+app.get("/keiyo2/:number", (req, res) => {
+  const number = Number(req.params.number);
+  res.render("keiyo2_detail", { id: number, data: station2[number] });
+});
+
+// Edit / Update
+app.get("/keiyo2/edit/:number", (req, res) => {
+  const number = Number(req.params.number);
+  res.render("keiyo2_edit", { id: number, data: station2[number] });
+});
+
+app.post("/keiyo2/update/:number", validateStation, (req, res) => {
+  const number = Number(req.params.number);
+  Object.assign(station2[number], res.locals.stationInput);
+  res.redirect(303, "/keiyo2");
+});
+
+// Delete。GETで確認画面を表示し、POSTで削除する。
+app.get("/keiyo2/delete/:number", (req, res) => {
+  const number = Number(req.params.number);
+  res.render("keiyo2_delete", { id: number, data: station2[number] });
+});
+
+app.post("/keiyo2/delete/:number", (req, res) => {
+  station2.splice(Number(req.params.number), 1);
+  res.redirect(303, "/keiyo2");
 });
 
 const songs = [

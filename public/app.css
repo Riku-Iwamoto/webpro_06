@@ -80,3 +80,31 @@ a {
   outline: 2px solid #000000;
   outline-offset: 3px;
 }
+
+.station-add {
+  max-width: 480px;
+  padding: 0;
+  border: 0;
+}
+
+.station-add p {
+  margin: 8px 0;
+}
+
+.station-add label {
+  display: grid;
+  grid-template-columns: 12em minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.station-add input {
+  margin-top: 0;
+  padding: 3px 6px;
+  border-radius: 0;
+}
+
+.station-add button {
+  padding: 3px 12px;
+  border-radius: 0;
+}

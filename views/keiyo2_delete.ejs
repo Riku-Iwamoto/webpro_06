@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <title><%= data.name %>の削除確認</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/public/app.css">
 </head>
 <body>
   <h1>駅の削除確認</h1>
-  <p>ID <%= data.id %>・<%= data.code %>・<%= data.name %>を削除しますか？</p>
   <form action="/keiyo2/delete/<%= id %>" method="post">
+    <p>ID <%= data.id %>・<%= data.code %>・<%= data.name %>を削除しますか？</p>
     <button type="submit">削除する</button>
   </form>
   <p><a href="/keiyo2/<%= id %>">キャンセルして詳細に戻る</a></p>

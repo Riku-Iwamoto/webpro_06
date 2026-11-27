@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <title><%= data.name %>の編集</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/public/app.css">
 </head>
 <body>
   <h1><%= data.name %>の編集</h1>
-  <p>ID <%= data.id %></p>
   <form action="/keiyo2/update/<%= id %>" method="post">
+    <p>ID <%= data.id %></p>
     <p><label>駅コード <input name="code" value="<%= data.code %>" required></label></p>
     <p><label>駅名 <input name="name" value="<%= data.name %>" required></label></p>
     <p><label>乗り換え線 <input name="change" value="<%= data.change %>"></label></p>

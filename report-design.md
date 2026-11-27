@@ -53,55 +53,77 @@
 
 以下はレポートで実装するページ遷移の設計。曲リストの現在の実装状況は `wpro06.md` に記載する。
 
+四角は画面、角の丸い灰色の箱は登録・更新・削除の処理を表す。左から右へ矢印に沿って読む。
+
+各画面の「一覧に戻る」で一覧へ戻る。追加のキャンセルは一覧へ、編集・削除確認のキャンセルは詳細へ戻る。
+
 ### Mrs. GREEN APPLEの曲リスト
 
 ```mermaid
-flowchart TD
-  list["一覧 GET /songs"] -->|曲を選択| detail["詳細 GET /songs/:id"]
-  detail -->|一覧に戻る| list
-  list -->|新規追加| add["追加フォーム GET /songs/new"]
-  add -->|登録 POST /songs| detail
-  add -->|キャンセル| list
-  detail -->|編集| edit["編集フォーム GET /songs/:id/edit"]
-  edit -->|保存 POST /songs/:id/edit| detail
-  edit -->|キャンセル| detail
-  detail -->|削除| confirm["削除確認 GET /songs/:id/delete"]
-  confirm -->|確定 POST /songs/:id/delete| list
-  confirm -->|キャンセル| detail
+flowchart LR
+  list["曲の一覧"] -->|追加| new["新規登録画面"]
+  new -->|登録する| create(["登録処理"])
+  create --> created["追加したデータの詳細"]
+
+  list -->|名前をクリック| detail["曲の詳細"]
+  detail -->|編集| edit["編集画面"]
+  edit -->|更新する| update(["更新処理"])
+  update --> updated["更新したデータの詳細"]
+
+  detail -->|削除| confirm["削除確認画面"]
+  confirm -->|削除する| delete(["削除処理"])
+  delete --> deleted["一覧に戻る"]
+
+  classDef screen fill:#ffffff,stroke:#555555,color:#111111;
+  classDef action fill:#eeeeee,stroke:#555555,color:#111111;
+  class list,new,detail,edit,confirm,created,updated,deleted screen;
+  class create,update,delete action;
 ```
 
 ### ディズニーのアトラクション一覧
 
 ```mermaid
-flowchart TD
-  list["一覧 GET /attractions"] -->|アトラクションを選択| detail["詳細 GET /attractions/:id"]
-  detail -->|一覧に戻る| list
-  list -->|新規追加| add["追加フォーム GET /attractions/new"]
-  add -->|登録 POST /attractions| detail
-  add -->|キャンセル| list
-  detail -->|編集| edit["編集フォーム GET /attractions/:id/edit"]
-  edit -->|保存 POST /attractions/:id/edit| detail
-  edit -->|キャンセル| detail
-  detail -->|削除| confirm["削除確認 GET /attractions/:id/delete"]
-  confirm -->|確定 POST /attractions/:id/delete| list
-  confirm -->|キャンセル| detail
+flowchart LR
+  list["アトラクションの一覧"] -->|追加| new["新規登録画面"]
+  new -->|登録する| create(["登録処理"])
+  create --> created["追加したデータの詳細"]
+
+  list -->|名前をクリック| detail["アトラクションの詳細"]
+  detail -->|編集| edit["編集画面"]
+  edit -->|更新する| update(["更新処理"])
+  update --> updated["更新したデータの詳細"]
+
+  detail -->|削除| confirm["削除確認画面"]
+  confirm -->|削除する| delete(["削除処理"])
+  delete --> deleted["一覧に戻る"]
+
+  classDef screen fill:#ffffff,stroke:#555555,color:#111111;
+  classDef action fill:#eeeeee,stroke:#555555,color:#111111;
+  class list,new,detail,edit,confirm,created,updated,deleted screen;
+  class create,update,delete action;
 ```
 
 ### サッカー日本代表の選手一覧
 
 ```mermaid
-flowchart TD
-  list["一覧 GET /players"] -->|選手を選択| detail["詳細 GET /players/:id"]
-  detail -->|一覧に戻る| list
-  list -->|新規追加| add["追加フォーム GET /players/new"]
-  add -->|登録 POST /players| detail
-  add -->|キャンセル| list
-  detail -->|編集| edit["編集フォーム GET /players/:id/edit"]
-  edit -->|保存 POST /players/:id/edit| detail
-  edit -->|キャンセル| detail
-  detail -->|削除| confirm["削除確認 GET /players/:id/delete"]
-  confirm -->|確定 POST /players/:id/delete| list
-  confirm -->|キャンセル| detail
+flowchart LR
+  list["選手の一覧"] -->|追加| new["新規登録画面"]
+  new -->|登録する| create(["登録処理"])
+  create --> created["追加したデータの詳細"]
+
+  list -->|名前をクリック| detail["選手の詳細"]
+  detail -->|編集| edit["編集画面"]
+  edit -->|更新する| update(["更新処理"])
+  update --> updated["更新したデータの詳細"]
+
+  detail -->|削除| confirm["削除確認画面"]
+  confirm -->|削除する| delete(["削除処理"])
+  delete --> deleted["一覧に戻る"]
+
+  classDef screen fill:#ffffff,stroke:#555555,color:#111111;
+  classDef action fill:#eeeeee,stroke:#555555,color:#111111;
+  class list,new,detail,edit,confirm,created,updated,deleted screen;
+  class create,update,delete action;
 ```
 
 ## URLと処理

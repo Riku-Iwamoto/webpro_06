@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= record[catalog.nameField] %>の詳細</title>
+  <link rel="stylesheet" href="/public/app.css">
+  <script src="/public/catalog.js" defer></script>
+</head>
+<body>
+  <%- include('catalog_nav') %>
+  <h1><span data-record-name><%= record[catalog.nameField] %></span>の詳細</h1>
+  <div id="catalog-errors" role="alert"></div>
+  <table data-catalog-detail="<%= catalog.base %>/<%= record.id %>" data-name-field="<%= catalog.nameField %>">
+    <thead><tr><th>項目</th><th>データ</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">ID</th><td data-record-field="id"><%= record.id %></td></tr>
+      <% for (const field of catalog.fields) { %>
+        <tr><th scope="row"><%= field.label %></th><td class="record-value" data-record-field="<%= field.name %>"><%= record[field.name] || 'なし' %></td></tr>
+      <% } %>
+    </tbody>
+  </table>
+  <p><a href="<%= catalog.base %>/<%= record.id %>/edit">編集</a></p>
+  <p><a href="<%= catalog.base %>/<%= record.id %>/delete">削除</a></p>
+  <p><a href="<%= catalog.base %>">一覧に戻る</a></p>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= catalog.item %>の<%= editing ? '編集' : '追加' %></title>
+  <link rel="stylesheet" href="/public/app.css">
+  <script src="/public/catalog.js" defer></script>
+</head>
+<body>
+  <%- include('catalog_nav') %>
+  <h1><%= catalog.item %>を<%= editing ? '編集' : '追加' %>する</h1>
+  <div id="catalog-errors" role="alert">
+    <% if (errors.length) { %>
+      <ul><% for (const error of errors) { %><li><%= error %></li><% } %></ul>
+    <% } %>
+  </div>
+  <form class="catalog-form" action="<%= editing ? catalog.base + '/' + record.id + '/edit' : catalog.base %>" method="post" data-api-url="<%= '/api' + catalog.base + (editing ? '/' + record.id : '') %>" data-api-method="<%= editing ? 'PUT' : 'POST' %>" data-return-url="<%= catalog.base %>">
+    <% if (editing) { %><p>ID <%= record.id %></p><% } %>
+    <% for (const field of catalog.fields) { %>
+      <p>
+        <label><span><%= field.label %><%= field.required ? '' : '（任意）' %></span>
+          <% if (field.type === 'textarea') { %>
+            <textarea name="<%= field.name %>" rows="3" <% if (field.required) { %>required<% } %>><%= record[field.name] ?? '' %></textarea>
+          <% } else { %>
+            <input type="<%= field.type %>" name="<%= field.name %>" value="<%= record[field.name] ?? '' %>" <% if (field.required) { %>required<% } %> <% if (field.type === 'number') { %>min="<%= field.min %>" step="1"<% } %>>
+          <% } %>
+        </label>
+      </p>
+    <% } %>
+    <button type="submit"><%= editing ? '更新する' : '登録する' %></button>
+  </form>
+  <% if (editing) { %><p><a href="<%= catalog.base %>/<%= record.id %>">詳細に戻る</a></p><% } %>
+  <p><a href="<%= catalog.base %>">一覧に戻る</a></p>
+</body>
+</html>

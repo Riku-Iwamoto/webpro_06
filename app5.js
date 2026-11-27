@@ -132,29 +132,7 @@ app.post("/keiyo2/delete/:number", (req, res) => {
   res.redirect(303, "/keiyo2");
 });
 
-const songs = [
-  { id: 1, title: "共犯", scene: "盛り上がりたい時" },
-  { id: 2, title: "ア・ポステリオリ", scene: "ムカついた時" },
-  { id: 3, title: "うブ", scene: "ぶち上がりたい時" }
-];
-
-app.get("/song_add", (req, res) => {
-  const title = req.query.title;
-  const scene = req.query.scene;
-
-  if (typeof title !== "string" || !title.trim() ||
-      typeof scene !== "string" || !scene.trim()) {
-    return res.status(400).send("曲名と聴きたい場面を入力してください．");
-  }
-
-  const id = songs.length + 1;
-  songs.push({ id, title: title.trim(), scene: scene.trim() });
-  res.redirect("/songs");
-});
-
-app.get("/songs", (req, res) => {
-  res.render("songs", { data: songs });
-});
+require("./catalogs")(app);
 
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";

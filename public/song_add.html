@@ -8,10 +8,12 @@
 </head>
 <body>
   <h1>曲を追加する</h1>
-  <form action="/song_add" method="get">
+  <form class="catalog-form" action="/songs" method="post">
     <p><label>曲名 <input type="text" name="title" required></label></p>
     <p><label>聴きたい場面 <input type="text" name="scene" required></label></p>
+    <p><label>おすすめの理由・メモ（任意） <textarea name="note" rows="3"></textarea></label></p>
     <button type="submit">登録</button>
   </form>
+  <p><a href="/songs">曲一覧に戻る</a></p>
 </body>
 </html>

@@ -51,7 +51,7 @@
 
 3つのアプリに同じ操作の流れを使う。一覧のURLは曲が `/songs`、アトラクションが `/attractions`、日本代表選手が `/players`。
 
-以下はレポートで実装するページ遷移の設計。曲リストの現在の実装状況は `wpro06.md` に記載する。
+以下は実装した3システムのページ遷移。起動方法と一覧URLは `wpro06.md` に記載する。
 
 四角は画面、角の丸い灰色の箱は登録・更新・削除の処理を表す。左から右へ矢印に沿って読む。
 
@@ -141,6 +141,30 @@ flowchart LR
 | GET | `{base}/:id/delete` | 削除するデータを表示し、確認を求める |
 | POST | `{base}/:id/delete` | データを削除し、一覧へ戻る |
 
+## REST API
+
+画面の一覧・詳細は `fetch` でGETリクエストを送り、取得したJSONを表示する。フォームからの登録・更新・削除も、同じAPIへ送信する。
+
+`{base}` は `/songs`、`/attractions`、`/players` のいずれか。IDは配列の位置ではなく、登録時に割り当てた番号を使う。
+
+| メソッド | URL | 処理 | 成功時のステータス |
+| --- | --- | --- | --- |
+| GET | `/api{base}` | 一覧取得 | 200 |
+| GET | `/api{base}/:id` | 詳細取得 | 200 |
+| POST | `/api{base}` | 新規登録 | 201 |
+| PUT | `/api{base}/:id` | 全項目の更新 | 200 |
+| DELETE | `/api{base}/:id` | 削除 | 204 |
+
+POSTとPUTでは、スキーマに定義した項目をJSONで送る。IDはサーバーが管理する。入力が不正な場合は400とエラーメッセージ、存在しないIDには404を返す。入力エラー時はフォームの値を残して修正できる。
+
+JavaScriptが無効な場合も、前述のHTMLフォームのPOST処理で登録・更新・削除できる。旧 `/song_add` のGET処理と `/public/song_add.html` からの登録も同じ曲データに反映する。
+
+### 実装で用いた技術
+
+- ExpressのRouterで3システムのURLをまとめ、共通の検証・採番処理を使う。同じ操作で3システムを扱うために採用した。
+- `fetch` はブラウザからHTTPリクエストを送る機能。GET・POST・PUT・DELETEを使い分けてREST APIを操作するために採用した。
+- JSONは項目名と値を表現するデータ形式。ブラウザとサーバー間で、データと入力エラーをやり取りするために採用した。
+
 ## 共通仕様
 
 - ExpressでURLごとの処理を定義し、EJSで画面を表示する。
@@ -157,3 +181,17 @@ flowchart LR
 - JavaScriptファイルの先頭に `"use strict";` を記載する。
 - ソースコードをGitHubに登録し、レポートにリポジトリのURLを記載する。
 - 授業で説明していない技術は、概要と採用理由を仕様書に記載する。
+
+## 初期データの参照元
+
+初期データは2026年11月27日に確認した情報を使用する。選手の特徴は参照記事をもとに短くまとめた紹介文。アトラクションの利用条件は主な条件を記録している。
+
+- ビッグサンダー・マウンテンの定員と利用条件。 [東京ディズニーリゾート](https://www.tokyodisneyresort.jp/tdl/attraction/detail/160/)
+- ビッグサンダー・マウンテンの開業日。 [東京ディズニーリゾート公式ブログ](https://www.tokyodisneyresort.jp/tdrblog/detail/170704/)
+- プーさんのハニーハントの定員と利用条件。 [東京ディズニーリゾート](https://www.tokyodisneyresort.jp/tdl/attraction/detail/174/)
+- プーさんのハニーハントの開業日。 [オリエンタルランド Annual Report 2013](https://www.olc.co.jp/ja/ir/library/annual/main/01/teaserItems1/00/linkList/01/link/annual2013.pdf)
+- 久保建英の生年月日とプロフィール。 [JFA公式プログラム](https://web01.jfa.jp/samuraiblue20261005/)
+- 堂安律の生年月日とプロフィール。 [JFA選手情報](https://jfa.jp/samuraiblue/member/doan_ritsu.html)
+- 選手の所属クラブと登録ポジション。 [JFA招集メンバー（2026年11月）](https://www.jfa.jp/samuraiblue/20261117/member.html)
+- 久保建英のドリブルについて。 [テレビ朝日の試合報道](https://news.tv-asahi.co.jp/news_sports/articles/900204669.html)
+- 堂安律の突破と左足のシュートについて。 [テレビ朝日の試合報道](https://news.tv-asahi.co.jp/news_sports/articles/900204257.html)

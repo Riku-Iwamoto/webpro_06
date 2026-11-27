@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= record[catalog.nameField] %>の削除確認</title>
+  <link rel="stylesheet" href="/public/app.css">
+  <script src="/public/catalog.js" defer></script>
+</head>
+<body>
+  <%- include('catalog_nav') %>
+  <h1><%= catalog.item %>の削除確認</h1>
+  <div id="catalog-errors" role="alert"></div>
+  <form class="catalog-form" action="<%= catalog.base %>/<%= record.id %>/delete" method="post" data-api-url="<%= '/api' + catalog.base + '/' + record.id %>" data-api-method="DELETE" data-return-url="<%= catalog.base %>">
+    <p>ID <%= record.id %>・<%= record[catalog.nameField] %>を削除しますか？</p>
+    <button type="submit">削除する</button>
+  </form>
+  <p><a href="<%= catalog.base %>/<%= record.id %>">キャンセルして詳細に戻る</a></p>
+</body>
+</html>

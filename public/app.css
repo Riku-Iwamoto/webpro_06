@@ -81,30 +81,45 @@ a {
   outline-offset: 3px;
 }
 
-.station-add {
+.station-add,
+.catalog-form {
   max-width: 480px;
   padding: 0;
   border: 0;
 }
 
-.station-add p {
+.station-add p,
+.catalog-form p {
   margin: 8px 0;
 }
 
-.station-add label {
+.station-add label,
+.catalog-form label {
   display: grid;
   grid-template-columns: 12em minmax(0, 1fr);
   gap: 8px;
   align-items: center;
 }
 
-.station-add input {
+.station-add input,
+.catalog-form input,
+.catalog-form textarea {
   margin-top: 0;
   padding: 3px 6px;
   border-radius: 0;
 }
 
-.station-add button {
+.station-add button,
+.catalog-form button {
   padding: 3px 12px;
   border-radius: 0;
+}
+
+.catalog-form textarea {
+  min-height: 5em;
+  resize: vertical;
+}
+
+.record-value {
+  white-space: pre-wrap;
 }

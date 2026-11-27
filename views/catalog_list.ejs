@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= catalog.title %></title>
+  <link rel="stylesheet" href="/public/app.css">
+  <script src="/public/catalog.js" defer></script>
+</head>
+<body>
+  <%- include('catalog_nav') %>
+  <h1><%= catalog.title %></h1>
+  <div id="catalog-errors" role="alert"></div>
+  <p><a href="<%= catalog.base %>/new"><%= catalog.item %>を追加する</a></p>
+  <table data-catalog-list="<%= catalog.base %>" data-columns="<%= JSON.stringify(columns) %>" data-name-field="<%= catalog.nameField %>">
+    <thead>
+      <tr><th>ID</th><% for (const field of columns) { %><th><%= field.label %></th><% } %></tr>
+    </thead>
+    <tbody>
+      <% for (const record of data) { %>
+        <tr>
+          <td><%= record.id %></td>
+          <% for (const field of columns) { %>
+            <td>
+              <% if (field.name === catalog.nameField) { %>
+                <a href="<%= catalog.base %>/<%= record.id %>"><%= record[field.name] %></a>
+              <% } else { %>
+                <%= record[field.name] %>
+              <% } %>
+            </td>
+          <% } %>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+  <% if (!data.length) { %><p id="empty-message">登録されているデータがありません。</p><% } %>
+</body>
+</html>

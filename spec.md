@@ -288,3 +288,11 @@ EJSの `<%=` は入力値をHTML用にエスケープして表示する。ブラ
 | GET（画面） | `/songs/new` | `/attractions/new` | `/players/new` |
 | POST（フォーム） | `/songs` | `/attractions` | `/players` |
 | POST（API） | `/api/songs` | `/api/attractions` | `/api/players` |
+
+### 編集・更新
+
+| メソッド・用途 | 曲 | アトラクション | 選手 |
+| --- | --- | --- | --- |
+| GET（画面） | `/songs/:id/edit` | `/attractions/:id/edit` | `/players/:id/edit` |
+| POST（フォーム） | `/songs/:id/edit` | `/attractions/:id/edit` | `/players/:id/edit` |
+| PUT（API） | `/api/songs/:id` | `/api/attractions/:id` | `/api/players/:id` |

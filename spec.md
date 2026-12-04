@@ -273,3 +273,10 @@ EJSの `<%=` は入力値をHTML用にエスケープして表示する。ブラ
 | --- | --- | --- | --- |
 | GET（画面） | `/songs` | `/attractions` | `/players` |
 | GET（API） | `/api/songs` | `/api/attractions` | `/api/players` |
+
+### 詳細表示
+
+| メソッド・用途 | 曲 | アトラクション | 選手 |
+| --- | --- | --- | --- |
+| GET（画面） | `/songs/:id` | `/attractions/:id` | `/players/:id` |
+| GET（API） | `/api/songs/:id` | `/api/attractions/:id` | `/api/players/:id` |

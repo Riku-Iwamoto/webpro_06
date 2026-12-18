@@ -174,7 +174,7 @@ JavaScriptが無効な場合も、前述のHTMLフォームのPOST処理で登�
 
 ## レポートの提出方針（第11回の資料に基づく）
 
-開発者向け仕様書の仮版は [spec.md](spec.md)、作業状況は [tasks.md](tasks.md) に記載する。
+提出用仕様書への案内は [README.md](README.md)、作業状況は [tasks.md](tasks.md) に記載する。
 
 - 最終的な仕様書はMarkdownで作成する。
 - 利用者向けは3システムの代表1つについて作成する。

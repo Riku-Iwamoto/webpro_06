@@ -9,16 +9,18 @@ const catalogs = [
     title: "Mrs. GREEN APPLEの曲リスト",
     item: "曲",
     nameField: "title",
-    columns: ["title", "scene"],
+    columns: ["title", "scene", "releaseDate", "album"],
     fields: [
       { name: "title", label: "曲名", type: "text", required: true },
       { name: "scene", label: "聴きたい場面", type: "text", required: true },
+      { name: "releaseDate", label: "リリース日", type: "date", required: false },
+      { name: "album", label: "収録アルバム", type: "text", required: false },
       { name: "note", label: "おすすめの理由・メモ", type: "textarea", required: false }
     ],
     records: [
-      { id: 1, title: "共犯", scene: "盛り上がりたい時", note: "" },
-      { id: 2, title: "ア・ポステリオリ", scene: "ムカついた時", note: "" },
-      { id: 3, title: "うブ", scene: "ぶち上がりたい時", note: "" }
+      { id: 1, title: "共犯", scene: "盛り上がりたい時", releaseDate: "2026-09-29", album: "POPS", note: "" },
+      { id: 2, title: "ア・ポステリオリ", scene: "ムカついた時", releaseDate: "2026-09-29", album: "POPS", note: "" },
+      { id: 3, title: "うブ", scene: "ぶち上がりたい時", releaseDate: "2017-01-11", album: "Mrs. GREEN APPLE", note: "" }
     ]
   },
   {

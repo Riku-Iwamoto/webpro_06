@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= catalog.item %>の<%= editing ? '編集' : '追加' %></title>
   <link rel="stylesheet" href="/public/app.css">
-  <script src="/public/catalog.js" defer></script>
 </head>
 <body>
   <%- include('catalog_nav') %>
@@ -15,7 +14,7 @@
       <ul><% for (const error of errors) { %><li><%= error %></li><% } %></ul>
     <% } %>
   </div>
-  <form class="catalog-form" action="<%= editing ? catalog.base + '/' + record.id + '/edit' : catalog.base %>" method="post" data-api-url="<%= '/api' + catalog.base + (editing ? '/' + record.id : '') %>" data-api-method="<%= editing ? 'PUT' : 'POST' %>" data-return-url="<%= catalog.base %>">
+  <form class="catalog-form" action="<%= editing ? catalog.base + '/' + record.id + '/edit' : catalog.base %>" method="post">
     <% if (editing) { %><p>ID <%= record.id %></p><% } %>
     <% for (const field of catalog.fields) { %>
       <p>

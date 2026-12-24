@@ -47,7 +47,7 @@ flowchart LR
 | 詳細で「編集」をクリック | `GET /songs/:id/edit` | 登録済みの値が入った編集フォーム |
 | 詳細で「削除」をクリック | `GET /songs/:id/delete` | IDと曲名を表示する削除確認 |
 
-一覧と詳細はEJSで初期表示し、`public/catalog.js` がそれぞれ一覧・詳細APIを呼び出して表を更新する。JavaScriptが無効な場合は、登録は `POST /songs`、更新は `POST /songs/:id/edit`、削除は `POST /songs/:id/delete` で処理し、成功時に `303` で対応する画面へ移る。
+一覧と詳細は、サーバーがEJSでHTMLを生成して返す。画面のフォームは、登録なら `POST /songs`、更新なら `POST /songs/:id/edit`、削除なら `POST /songs/:id/delete` へ送信する。成功時はサーバーが `303` で対応する画面へ案内する。画面の操作とREST APIは、同じデータと入力検証を使う。
 
 ## REST API
 
@@ -61,7 +61,7 @@ flowchart LR
 
 `:id` は登録時に割り当てた整数。登録と更新では `Content-Type: application/json` を付けて入力項目を送る。更新では必須項目をすべて送る。入力項目の検証に失敗した場合は `400` と `errors` の配列、対象のIDが見つからない場合は `404` と `error` を含むJSONを返す。
 
-「登録する」「更新する」でAPIが成功すると、ブラウザは返されたIDから `/songs/:id` を開く。「削除する」でAPIが成功すると、`/songs` に戻る。
+「登録する」「更新する」でフォームの送信が成功すると `/songs/:id` を開く。「削除する」でフォームの送信が成功すると、`/songs` に戻る。
 
 `POST /api/songs` に送るJSONの例を示す。
 

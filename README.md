@@ -2,6 +2,8 @@
 
 曲、アトラクション、選手の情報を一覧で探し、詳細を確認できる3つのWebアプリ。いずれも同じ手順でデータを登録・編集・削除できる。ソースコードは [webpro_06](https://github.com/Riku-Iwamoto/webpro_06) にある。
 
+このレポートは第1〜11回の講義内容に基づき、第11回の提出条件に沿ってまとめた。起動は `node app5.js`。画面はExpress・EJS・HTMLフォームで操作でき、3アプリで共通の構成のREST APIを提供する。
+
 ## 利用者向け
 
 - [Mrs. GREEN APPLEの曲リストの使い方](docs/user.md)
